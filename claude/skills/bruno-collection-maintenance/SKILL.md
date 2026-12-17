@@ -5,7 +5,7 @@ description: Use when authoring or modifying HTTP routes (Fastify route registra
 
 # Bruno collection maintenance
 
-This skill applies whenever you author or modify HTTP routes in a project that has a `bruno/` directory. Crew's per-project setup writes a generated `bruno/environments/<envName>.bru` and exports `CREW_BRUNO_ENV=<envName>`, so the project's `npm run bruno:smoke` script can be invoked directly. Your job is to keep the collection in sync with the code.
+This skill applies whenever you author or modify HTTP routes in a project that has a `bruno/` directory. The project's `npm run bruno:smoke` script writes a gitignored `bruno/environments/<envName>.bru` from the checkout's `.env` (base URL + smoke user) and runs the collection, so it can be invoked directly against whichever stack the checkout's `.env` points at. Your job is to keep the collection in sync with the code.
 
 ## File layout
 
@@ -13,7 +13,7 @@ This skill applies whenever you author or modify HTTP routes in a project that h
 bruno/
 ├── bruno.json                              # collection metadata
 ├── .gitignore                              # excludes environments/
-├── environments/<envName>.bru              # generated per-worktree by crew — never commit
+├── environments/<envName>.bru              # generated per checkout by bruno:smoke — never commit
 ├── endpoints/
 │   └── <route-group>/
 │       ├── post-create.bru

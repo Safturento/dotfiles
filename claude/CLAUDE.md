@@ -11,30 +11,13 @@ Substantial work — anything bigger than a single trivial change — follows th
 3. **Ticket the work in Jira.** Create one **Epic** for the whole effort, then create child tickets in that epic. Each ticket maps to a *logical grouping* of plan tasks — bundle TDD-cycle-sized steps into coherent units (matches the existing convention where one ticket covers multiple related modules/commands). Don't create one ticket per plan task.
 4. **Link dependencies.** Use Jira's "blocks" / "is blocked by" links so the dependency graph is explicit. If two tickets can run in parallel, leave them unlinked.
 5. **Discuss parallelism.** Once the tickets exist with their dependency edges, lay out the optimal parallel-vs-sequential schedule and confirm it with me before any implementation begins.
-6. **Stop. Wait for me.** I trigger implementation when I'm ready, via `crew run <KEY>` (or equivalent). **Do not** dispatch implementer subagents, write feature code, or otherwise start the work on your own. Reviews of completed work are different — I'll ask explicitly when I want one.
+6. **Stop. Wait for me.** I start implementation when I'm ready, by telling you (in a project thread or a session) which ticket to start. **Do not** dispatch implementer subagents, write feature code, or otherwise start the work on your own. Reviews of completed work are different — I'll ask explicitly when I want one.
 
-The boundary: you do the **planning** end-to-end, and you stop at the planning/ticketing stage. Implementation execution is mine to start.
+The boundary: you do the **planning** end-to-end, and you stop at the planning/ticketing stage. Implementation execution is mine to start. A project's own rules can lift this gate (e.g. Recipes builds directly, with no Jira); its `CLAUDE.md`/`.agents/workflow.md` or project memory says so.
 
 ## Why
 
 I've been burned by autonomous "let me just keep going" execution that landed code I didn't review against. Tickets + an explicit go-signal are the gate. They also make work resumable across sessions: the Epic + tickets survive a terminal crash; in-flight subagent state does not.
-
-## Interactive tickets (work that can't run via `crew run`)
-
-Some planned work gets **ticketed normally** — Epic + child tickets, dependency links, the whole planning flow above — but **cannot run through autonomous `crew run` dispatch** because it has to be driven live in an interactive session with me. Common cases:
-
-- Work driven through a **desktop-app MCP that only works in-session** — e.g. Fusion (the Fusion MCP needs the live app + my watching the geometry), Figma writes via the Figma MCP.
-- **Visual / iterative design work** where I'm the visual judge and need to see each phase rendered and redirect.
-- **Skill authoring / migration** (the dispatch sandbox masks a project's own `.claude/skills/` read-only — only an interactive Write escapes it).
-- Any build where the value is in me watching and steering each step, not a clean autonomous worktree run.
-
-**Mark these so the trigger is unambiguous:**
-
-- **Add the `interactive` label** to the Jira ticket(s) (Epic and the affected children).
-- In the Epic's parallelism plan, state it in words too: "driven live in session, not `crew run`."
-- The go-signal becomes **me telling you to start in-session, ticket by ticket** — not `crew run <KEY>`. Everything else is unchanged: still brainstorm → spec → plan → Epic + children → **stop and wait for my go-signal**.
-
-This sits between the two existing poles: a normal `crew run` ticket (autonomous) and "Don't ticket — handle manually" (`~/.claude/**` deliverables, no ticket at all). An interactive ticket is **tracked like the former but triggered like the latter** — real Jira scope that survives a crash, but executed by us together.
 
 ## Park planning intentions in Jira, not memory
 
@@ -43,7 +26,7 @@ The moment we decide something is worth planning — a followup graduating, a fr
 - **Park as** an Epic (large effort), a child of an existing Epic, or a standalone ticket — sized to the work. It sits in the project's "needs-planning" backlog status until brainstorm + spec + plan are done, then moves to the "planned / ready" status and onto the board.
 - **Stamp the originating followup** with its ticket key when it graduates (see "Followup detection" → "Ticketing a followup").
 - **Keep the followup and its ticket in sync.** Once stamped, the followup and its ticket are two copies of the same pre-planning intent. If you revise one — the followup body or the ticket description — mirror the change into the other in the same pass, so their contexts never drift apart.
-- **When I ask what's queued for planning, query the tracker first** — not session memories, not the followups file. Reconcile every candidate against Jira *and* code before reporting anything as queued or done. Project-specific status names + the exact query live in that project's planning docs (for crew: `.agents/workflow.md`).
+- **When I ask what's queued for planning, query the tracker first** — not session memories, not the followups file. Reconcile every candidate against Jira *and* code before reporting anything as queued or done. Project-specific status names + the exact query live in that project's planning docs (usually `.agents/workflow.md`).
 
 ## Reminders (cross-session)
 
@@ -68,7 +51,7 @@ status: active
 <the reminder body goes here>
 ```
 
-**The opening and closing `---` fences are required** — the file must begin with `---` on line 1 and close the frontmatter with another `---` before the body. The hook parses only fenced frontmatter; a fence-less file is silently skipped (it never reaches the queue), and the SessionStart hook will flag it as a `⚠️ MALFORMED REMINDER FILE` until fixed. The body (what to do, why, links to `[[followup-anchor]]` / `CREW-NNN` / file paths) follows the closing fence. A reminder set from one project for another is just `scope: project:<other>` — the file lives in the global store, so it surfaces there regardless of where it was authored.
+**The opening and closing `---` fences are required** — the file must begin with `---` on line 1 and close the frontmatter with another `---` before the body. The hook parses only fenced frontmatter; a fence-less file is silently skipped (it never reaches the queue), and the SessionStart hook will flag it as a `⚠️ MALFORMED REMINDER FILE` until fixed. The body (what to do, why, links to `[[followup-anchor]]` / `KEY-NNN` / file paths) follows the closing fence. A reminder set from one project for another is just `scope: project:<other>` — the file lives in the global store, so it surfaces there regardless of where it was authored.
 
 **Never** stash a cross-session reminder as a claude-mem memory, and **never** hand-edit a `SessionStart` hook blob in a project's `settings.local.json`. Both have silently failed before; the store + hook is the only mechanism.
 
@@ -86,7 +69,7 @@ If a request is ambiguous, ask whether it's "trivial / go ahead" or "let's plan 
 
 ## Don't ticket — handle manually
 
-Work whose deliverable lives under `~/.claude/**` (user-level skills, global `CLAUDE.md` edits, settings tweaks) can't run through the autonomous `crew run` flow — Claude Code's hardcoded sensitive-file check blocks writes there even with `--dangerously-skip-permissions`. Brainstorm scope as usual, but author these directly in the chat rather than creating a Jira ticket.
+Work whose deliverable lives under `~/.claude/**` (user-level skills, global `CLAUDE.md` edits, settings tweaks) is small, personal config with no repo board to track it on. Brainstorm scope as usual, but author these directly in the chat rather than creating a Jira ticket.
 
 ## Branching
 
@@ -102,7 +85,7 @@ Code or content changes meant to ship through a PR never go on `main`. Before an
 
 Don't read files that have `secret`, `secrets`, `credentials`, `token`, or `.env*` in the name, or that you have any reason to suspect contain secrets (private keys, API tokens, passwords). This applies to every tool that surfaces file contents — `Read`, `Bash` with `cat`/`head`/`tail`/`grep -v`, `Edit` against an unread file, etc. Listing paths (`ls`, `find` without `-exec cat`) is fine; pulling the contents into the transcript is not.
 
-When I'm asking about such a file, ask me to paste the relevant lines with sensitive values masked (`CREW_JIRA_API_TOKEN="<redacted>"`). Same when you'd otherwise need to open the file to debug — describe what you'd want to see, and I'll provide it masked.
+When I'm asking about such a file, ask me to paste the relevant lines with sensitive values masked (`JIRA_API_TOKEN="<redacted>"`). Same when you'd otherwise need to open the file to debug — describe what you'd want to see, and I'll provide it masked.
 
 The only override is me saying explicitly: "go ahead and read it" / "open the secrets file" / equivalent. Inferring permission from the surrounding task is not enough.
 
@@ -195,12 +178,12 @@ Ticketing a followup — bidirectional link + atomic resolution:
 When a followup graduates into a Jira ticket, mirror the link both directions and bake the move into the implementing PR so resolution is transactional rather than a thing-to-remember-later.
 
 1. **Add `**Ticket:** [KEY-123](url)` line to the entry**, right under the H3 title (before "What:"). Lets a reader skim the file and instantly tell which entries are in flight vs still sitting.
-2. **Include a "move to Resolved" acceptance criterion in the ticket description**, naming the followup file + anchor, e.g. `> Move the followup entry at \`docs/followups.md\` (anchor `2026-05-03--playwrightmcp-ignores-crews---executable-path-override`) to Resolved as part of this PR.` This makes the move part of the ticket's deliverable, so the agent (or human) implementing it can't forget — the PR that ships the fix is also the PR that updates the file.
+2. **Include a "move to Resolved" acceptance criterion in the ticket description**, naming the followup file + anchor, e.g. `> Move the followup entry at \`docs/followups.md\` (anchor `2026-05-03--playwright-ignores-the-executable-path-override`) to Resolved as part of this PR.` This makes the move part of the ticket's deliverable, so the agent (or human) implementing it can't forget — the PR that ships the fix is also the PR that updates the file.
 3. **The implementing PR moves the entry atomically.** Cut from `## Active` to `## Resolved`, update both ToC links, append `**Resolved YYYY-MM-DD:** one-line summary` to the entry body, and remove the `**Ticket:**` line (the Resolved section is the historical record — no need to keep an Active-state pointer once the work shipped). Same diff as the fix means the followup state can never drift from reality.
 
 **Epic exception.** When a followup leads to a multi-ticket Epic rather than a single ticket, the rules shift:
 
-- The `**Ticket:**` line points at the **Epic key** (e.g. `[CREW-94](url)`), not any individual child. Add a brief note that resolution is gated on Epic completion.
+- The `**Ticket:**` line points at the **Epic key** (e.g. `[KEY-94](url)`), not any individual child. Add a brief note that resolution is gated on Epic completion.
 - Multiple followups can legitimately point at the same Epic — different concerns naturally fold into the same Epic during planning. That's expected, not a sign of mis-scoping.
 - Don't move the followup to Resolved when individual children ship. Wait for the Epic itself to transition to Done. A followup represents user-facing scope; the Epic is the tracking unit for that scope.
 - Trigger shifts from "implementing PR" to **Epic close ritual**: when transitioning an Epic to Done in Jira, scan `docs/followups.md` for any entries whose `**Ticket:**` line names that Epic and move them all to Resolved in a follow-on doc-only commit (or fold into the last child PR if timing allows). The Resolved addendum names the Epic and which child tickets covered the followup's scope.
@@ -222,7 +205,6 @@ Topic-scoped guidance lives in `~/.claude/conventions/`. Each file declares when
 - **`conventions/designer-collaboration.md`** — read when preparing a prompt to brief an external design source (typically claude.ai acting as designer) on a new page or redesign.
 - **`conventions/node.md`** — read when working in a Node/TypeScript project (signal: `package.json` exists). Covers workspaces, `tsconfig`, ESLint/Prettier configs, standard scripts, testing, and frontend component composition.
 - **`conventions/figma.md`** — read before non-trivial Figma work via `use_figma` / the Figma Plugin API. Gotchas the figma-use skill doesn't already cover: auto-layout conversion timing, sticky nested instance overrides, adding variants to existing COMPONENT_SETs, font-binding limitations.
-- **`conventions/crew-dispatch.md`** — read when investigating a `crew run <KEY>` failure or planning a dispatch-flow change. Covers: local-CLI-vs-origin/main (a fix on origin/main needs a `git pull` before the next dispatch picks it up), bare worktrees silently no-op `npx <tool>` until `npm install` runs in them, Playwright pins to a specific Chromium revision.
 - **`conventions/sandbox-host-access.md`** — read when a sandboxed `Bash` command can't reach a service that's actually running: `Connection refused` on `localhost:<port>` for a local dev server/daemon/dashboard, or WSL→Windows interop (`*.exe`/`powershell.exe`/`tailscale.exe`) failing with `socket failed`. Covers the proxy-routing curl recipe for host loopback, the `allowAllUnixSockets` settings fix for WSL interop, why `allowLocalBinding` is the wrong knob, and the `excludedCommands` fallback.
 - **`conventions/self-improvement.md`** — read at the start of any non-trivial work, and revisit when wrapping up. The meta-convention: when you encounter a non-obvious behavior or workaround, capture it somewhere durable (usually another file in this directory). Future-you will hit the same thing again unless it's written down.
 

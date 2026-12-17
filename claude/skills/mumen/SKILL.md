@@ -106,10 +106,10 @@ After the artifact is committed:
 
 ### Phase 4a — Ticket path
 
-1. **Verify project mapping.** Repo matches the Jira project being filed against (CREW-* in crew, KAN-* in Recipes, etc.). If unclear, ask.
+1. **Verify project mapping.** Repo matches the Jira project being filed against (HAI-* in home-assistant, SG-* in Survival Game, etc.). If unclear, ask.
 2. **Create the Jira ticket.** Use the artifact content as the description; sections map cleanly to ticket fields.
-3. **Update artifact frontmatter** with the new key (`key: CREW-99`); optionally rename file to `docs/mumen/CREW-99-<slug>.md` if project convention prefers. Amend the commit so artifact + key land together.
-4. **STOP.** Do not dispatch implementer subagents. Do not write feature code. Do not "just get started." The artifact + ticket are the gate. The user triggers implementation via `crew run <KEY>` when ready.
+3. **Update artifact frontmatter** with the new key (`key: HAI-99`); optionally rename file to `docs/mumen/HAI-99-<slug>.md` if project convention prefers. Amend the commit so artifact + key land together.
+4. **STOP.** Do not dispatch implementer subagents. Do not write feature code. Do not "just get started." The artifact + ticket are the gate. The user starts implementation by naming the ticket in a session or project thread when ready.
 
 ### Phase 4b — Implement path
 

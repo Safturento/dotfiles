@@ -52,7 +52,6 @@ link "$DOTFILES/claude/conventions/project-scaffolding.md" "$HOME/.claude/conven
 link "$DOTFILES/claude/hooks/doc-parity-gate.sh"          "$HOME/.claude/hooks/doc-parity-gate.sh"
 link "$DOTFILES/claude/CLAUDE.md"                         "$HOME/.claude/CLAUDE.md"
 link "$DOTFILES/claude/conventions/code-quality.md"          "$HOME/.claude/conventions/code-quality.md"
-link "$DOTFILES/claude/conventions/crew-dispatch.md"         "$HOME/.claude/conventions/crew-dispatch.md"
 link "$DOTFILES/claude/conventions/designer-collaboration.md" "$HOME/.claude/conventions/designer-collaboration.md"
 link "$DOTFILES/claude/conventions/documentation.md"        "$HOME/.claude/conventions/documentation.md"
 link "$DOTFILES/claude/conventions/figma.md"                "$HOME/.claude/conventions/figma.md"
@@ -66,7 +65,6 @@ link "$DOTFILES/claude/skills/figma-screen-migration"         "$HOME/.claude/ski
 link "$DOTFILES/claude/skills/mumen"                          "$HOME/.claude/skills/mumen"
 link "$DOTFILES/claude/skills/reaching-for-backend-patterns"  "$HOME/.claude/skills/reaching-for-backend-patterns"
 link "$DOTFILES/claude/skills/reaching-for-frontend-libraries" "$HOME/.claude/skills/reaching-for-frontend-libraries"
-link "$DOTFILES/claude/skills/visual-fidelity-check"          "$HOME/.claude/skills/visual-fidelity-check"
 link "$DOTFILES/claude/hooks/reminder-checkin.mjs"        "$HOME/.claude/hooks/reminder-checkin.mjs"
 link "$DOTFILES/claude/reminders"                         "$HOME/.claude/reminders"
 

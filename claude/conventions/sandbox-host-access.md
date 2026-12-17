@@ -24,7 +24,7 @@ curl -4 -s --noproxy "" --retry 4 --retry-connrefused --retry-delay 0 --max-time
 
 Plain `curl localhost:...`, and even `-4 --noproxy ""` *without* the retry, are flaky or fail outright. Use the full recipe.
 
-For Node/`fetch`-based tools, the equivalent is `NODE_USE_ENV_PROXY=1` so Node honors the proxy env (see the crew-specific note in that project's memory).
+For Node/`fetch`-based tools, the equivalent is `NODE_USE_ENV_PROXY=1` so Node honors the proxy env.
 
 ### Don't reach for `allowLocalBinding`
 

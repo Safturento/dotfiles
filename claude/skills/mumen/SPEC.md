@@ -86,10 +86,10 @@ Always ask. Always offer a suggestion. The user always decides.
 
 ## Phase 4a — Ticket path
 
-1. **Verify project mapping** — repo matches the Jira project being filed against (CREW-* in crew, KAN-* in Recipes). If unclear, ask. (Per user's `feedback_verify_repo_matches_ticket` memory.)
+1. **Verify project mapping** — repo matches the Jira project being filed against (HAI-* in home-assistant, SG-* in Survival Game). If unclear, ask. (Per user's `feedback_verify_repo_matches_ticket` memory.)
 2. **Create Jira ticket** using the artifact content as the description. Sections map cleanly to ticket fields.
-3. **Update artifact frontmatter** with the new key (`key: CREW-99`); optionally rename file to `docs/mumen/CREW-99-<slug>.md` if project convention prefers. Amend the commit so artifact + key land together.
-4. **Stop.** Mirror user's existing planning workflow: don't dispatch implementer subagents, don't write feature code, don't keep going. The artifact + ticket are the gate. User triggers implementation via `crew run <KEY>` when ready.
+3. **Update artifact frontmatter** with the new key (`key: HAI-99`); optionally rename file to `docs/mumen/HAI-99-<slug>.md` if project convention prefers. Amend the commit so artifact + key land together.
+4. **Stop.** Mirror user's existing planning workflow: don't dispatch implementer subagents, don't write feature code, don't keep going. The artifact + ticket are the gate. User starts implementation by naming the ticket in a session or project thread when ready.
 
 ## Phase 4b — Implement path
 
