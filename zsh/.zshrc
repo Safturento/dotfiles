@@ -158,8 +158,7 @@ export BUN_INSTALL="$HOME/.bun"
 [ -d "$HOME/scripts" ] && export PATH="$HOME/scripts:$PATH"
 
 # ─── Secrets ────────────────────────────────────────────────────────
-# Project-scoped (crew) and home-level secret env files. Not tracked.
-[ -f ~/.config/crew/.secrets.env ] && source ~/.config/crew/.secrets.env
+# Home-level secret env file. Not tracked.
 [ -f ~/.secrets.env ] && source ~/.secrets.env
 
 # ─── Aliases ────────────────────────────────────────────────────────
@@ -184,6 +183,7 @@ alias gl='git log --oneline --graph --decorate -20'
 alias ..='cd ..'
 alias ...='cd ../..'
 alias mkdir='mkdir -pv'
+alias py='python3'
 
 # Reload config
 alias zshreload='source ~/.zshrc'
@@ -196,3 +196,7 @@ alias zshreload='source ~/.zshrc'
 . "$HOME/.atuin/bin/env"
 
 export BROWSER=wslview
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/safturento/.local/bin:$PATH"
