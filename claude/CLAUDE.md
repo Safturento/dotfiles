@@ -194,6 +194,27 @@ Source-decay rule: PR/ticket-sourced entries can be thin (the source is the reco
 
 At the start of substantial new work in a repo: skim `docs/followups.md` for items relevant to the current task. Some may be ready to fold in; others worth flagging to me before scoping.
 
+## Machine: WSL + Gemini
+
+My main machine is **Safturento-Desktop**: Windows 11 running **WSL2 Ubuntu 24.04**. Claude Code normally runs inside WSL, in `~/Repos`. Windows drives are under `/mnt/c` (Windows user dir `/mnt/c/Users/saftu`), and Windows tools are reachable via `*.exe` interop (see `conventions/sandbox-host-access.md` when interop fails).
+
+**Remote Control.** The systemd user service `claude-remote-control` runs `claude remote-control --name desktop --spawn same-dir` in `~/Repos`; claude.ai project threads that "work on my computer" are children of it. Those sessions don't get fnm's Node or `~/.local/bin` on `PATH`, so use absolute paths:
+
+- Node / npx / npm: `~/.local/share/fnm/aliases/default/bin/`
+- Claude CLI: `~/.local/bin/claude`
+- Antigravity CLI: `~/.local/bin/agy`
+- Any MCP server or hook that launches Node must use the absolute fnm path, or it fails with "npx not found".
+
+**Git.** Clone with SSH (`git@github.com:Safturento/<repo>.git`). HTTPS fails because the git credential helper points at a missing `~/.local/bin/gh` (gh lives at `/usr/bin/gh`).
+
+**Gemini (second opinions).** Use the user-level **`ask-gemini` skill** (source `~/dotfiles/claude/skills/ask-gemini/`). It calls the Antigravity CLI (`agy -p … --mode plan`, read-only) on my **Google AI Pro** sign-in; default model `gemini-4-neon-high`, and Neon / Carbon / Hydrogen are available.
+
+- The skill is mandatory before calling a UI change done (Gemini 4 Neon critique of the diff + screenshot). Also use it for second opinions, design/diff reviews, root-cause cross-checks and large read-only exploration.
+- Don't use Gemini CLI, gemini-mcp-tool or a paid API key. Gemini CLI dropped personal/AI Pro accounts on 2026-06-18 and I don't want a paid key.
+- Antigravity ToS §6 allows calling unmodified `agy` as a tool from another harness. Never extract its OAuth token or use it as a raw model proxy.
+- If agy says "Please sign in", I have to run `agy` interactively in a WSL terminal; tell me.
+- **Cloud sessions can't reach agy** (it lives only in WSL). From a cloud session, say so and suggest running that step in a Remote Control thread on Safturento-Desktop.
+
 ## Conventions library
 
 Topic-scoped guidance lives in `~/.claude/conventions/`. Each file declares when to read it. Don't preload them all — pull in the relevant ones based on the work at hand.
@@ -207,5 +228,6 @@ Topic-scoped guidance lives in `~/.claude/conventions/`. Each file declares when
 - **`conventions/figma.md`** — read before non-trivial Figma work via `use_figma` / the Figma Plugin API. Gotchas the figma-use skill doesn't already cover: auto-layout conversion timing, sticky nested instance overrides, adding variants to existing COMPONENT_SETs, font-binding limitations.
 - **`conventions/sandbox-host-access.md`** — read when a sandboxed `Bash` command can't reach a service that's actually running: `Connection refused` on `localhost:<port>` for a local dev server/daemon/dashboard, or WSL→Windows interop (`*.exe`/`powershell.exe`/`tailscale.exe`) failing with `socket failed`. Covers the proxy-routing curl recipe for host loopback, the `allowAllUnixSockets` settings fix for WSL interop, why `allowLocalBinding` is the wrong knob, and the `excludedCommands` fallback.
 - **`conventions/self-improvement.md`** — read at the start of any non-trivial work, and revisit when wrapping up. The meta-convention: when you encounter a non-obvious behavior or workaround, capture it somewhere durable (usually another file in this directory). Future-you will hit the same thing again unless it's written down.
+- **`conventions/agency-agents.md`** — read at the start of non-trivial work and when planning tickets. The ~230 agency-agents persona subagents (in `~/.claude/agents/`): how to use them (subagent dispatch vs in-session adoption vs naming one in a ticket or thread brief), the rule to *suggest* a fitting persona rather than auto-dispatch (respects the planning gate), how they interact with Superpowers, and a full task→persona index. Refresh the index after the user prunes divisions.
 
 Each convention file is generic and reusable; project-specific overrides go in that project's own `CLAUDE.md`.
