@@ -58,6 +58,7 @@ link "$DOTFILES/claude/conventions/figma.md"                "$HOME/.claude/conve
 link "$DOTFILES/claude/conventions/line-endings.md"         "$HOME/.claude/conventions/line-endings.md"
 link "$DOTFILES/claude/conventions/node.md"                 "$HOME/.claude/conventions/node.md"
 link "$DOTFILES/claude/conventions/self-improvement.md"     "$HOME/.claude/conventions/self-improvement.md"
+link "$DOTFILES/claude/skills/ask-gemini"                     "$HOME/.claude/skills/ask-gemini"
 link "$DOTFILES/claude/skills/agents-doc-parity-check"         "$HOME/.claude/skills/agents-doc-parity-check"
 link "$DOTFILES/claude/skills/bruno-collection-maintenance"    "$HOME/.claude/skills/bruno-collection-maintenance"
 link "$DOTFILES/claude/skills/figma-design-system-propagation" "$HOME/.claude/skills/figma-design-system-propagation"
