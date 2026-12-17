@@ -13,13 +13,11 @@ ASSEMBLY NOTES (delete this whole comment block when done):
 This template ships with every conditional section present. The establishing-a-new-project
 skill prunes it to the project's discovery answers. Sections/lines are wrapped in markers:
   <!-- IF:JIRA -->   … keep if the project uses Jira; else delete marker-to-marker.
-  <!-- IF:CREW -->   … keep if the project runs through crew.
   <!-- IF:REMOTE --> … keep if a git remote (GitHub) exists or is planned.
   <!-- IF:OTHER -->  … placeholder for a user-requested extra section; fill or delete.
 Rule: condition holds → delete only the marker lines, keep the content.
       condition fails → delete the markers AND the content between them.
 Then fill <PROJECT>, <KEY>, <DATE>, and verify no `<!-- IF:` or raw `<...>` placeholders remain.
-Crew implies Jira in almost all cases — if IF:CREW is kept, IF:JIRA usually is too.
 -->
 
 # Workflow
@@ -65,6 +63,11 @@ Work tracks on a kanban board with five columns. A ticket's column **is** its pl
 - **New tickets land in `Backlog`.** Promote to `Ready for Development` only once a spec + plan exist (user-level "Park planning intentions in Jira, not memory" — park the intention as a Jira ticket the moment it's worth planning, not in session memory).
 - **"What's queued for planning?"** = `project = <KEY> AND status = "Backlog" ORDER BY updated DESC`. Query Jira first — never session memory or `followups.md` alone. Reconcile each candidate against the code before reporting it as still-queued.
 - **Operational note:** get transition ids live from `jira_get_transitions` — never hard-code them — and verify the move actually took (some workflows carry no-op transitions that silently leave the status unchanged).
+
+## Starting implementation
+
+- **Stop after planning + ticketing.** Brainstorm + plan produce a spec and a plan doc; translate them into an Epic + child tickets with "blocks" / "is blocked by" edges; then **stop** (user-level "Planning workflow").
+- The user starts implementation by naming a ticket in a session or project thread, usually one sitting in **`Ready for Development`**. Create the `<KEY>-<n>` branch, move the ticket to **In Progress**, and open a PR when done.
 <!-- /IF:JIRA -->
 
 ## Specs and plans
@@ -84,16 +87,6 @@ Never commit on `main` (user-level "Branching"). Branch before staging anything.
 | Chore (config, gitignore) | `chore/<scope>` | `chore/gitignore-tweak` |
 | Bug fix without a ticket | `fix/<scope>` | `fix/null-deref` |
 | Feature without a ticket | `feat/<scope>` | `feat/payload-parser` |
-
-<!-- IF:CREW -->
-## Crew dispatch
-
-This repo runs through crew's autonomous dispatch.
-
-- **Stop after planning + ticketing.** Brainstorm + plan produce a spec and a plan doc; translate them into an Epic + child tickets in Jira with "blocks" / "is blocked by" edges; then **stop**. The user triggers implementation via `crew run <KEY>-<n>` (one ticket at a time). Don't dispatch implementer subagents from the planning session.
-- **`crew run <KEY>-<n>`** creates the `<KEY>-<n>` branch for you. Dispatch keys off the **`Ready for Development`** column — the user triggers `crew run` on tickets sitting there (see "Board + planning statuses" above).
-- **Worktree-per-planning-session.** Provision a dedicated git worktree before any brainstorm / writing-plans flow so concurrent sessions can't clobber each other. Path under `.planning-worktrees/<topic>/` (gitignored), branched off `origin/main`. Remove it when the planning session ends.
-<!-- /IF:CREW -->
 
 <!-- IF:OTHER -->
 ## <user-requested section title>

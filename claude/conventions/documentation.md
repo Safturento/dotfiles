@@ -73,7 +73,7 @@ If you're authoring a plan and a `docs/designs/` folder exists for the surface i
 
 ## Branch naming for doc-only PRs
 
-Plan docs, spec docs, design docs, and standalone followup entries don't have a Jira key at the time they're committed — the ticket gets created *from* the plan, or never (followups can stand alone). That makes the project's keyed-branch convention (`CREW-23`, `KAN-7`) a bad fit for these PRs.
+Plan docs, spec docs, design docs, and standalone followup entries don't have a Jira key at the time they're committed — the ticket gets created *from* the plan, or never (followups can stand alone). That makes the project's keyed-branch convention (`HAI-23`, `KAN-7`) a bad fit for these PRs.
 
 **Convention:** name the branch `docs/<descriptive-kebab-slug>`. Slug describes the document's topic, not the surrounding initiative or date.
 
@@ -86,7 +86,7 @@ Examples observed in practice:
 - `docs/followup-model-selection` — single `followups.md` entry that warranted its own PR
 - `docs/followup-mcp-playwright-chrome-path` — same shape, different topic
 
-When the work *is* keyed to a specific ticket — e.g., `docs/tickets/CREW-23.md` scratchpad updates landing alongside CREW-23's implementation, or a `docs/mumen/<slug>.md` artifact tied to a Jira-backed Mumen ticket — use the keyed branch. The `docs/<slug>` prefix is for PRs whose entire payload is documentation that pre-dates or stands outside any single ticket.
+When the work *is* keyed to a specific ticket — e.g., `docs/tickets/HAI-23.md` scratchpad updates landing alongside HAI-23's implementation, or a `docs/mumen/<slug>.md` artifact tied to a Jira-backed Mumen ticket — use the keyed branch. The `docs/<slug>` prefix is for PRs whose entire payload is documentation that pre-dates or stands outside any single ticket.
 
 ## Jira Epic structure
 
@@ -97,7 +97,7 @@ When a piece of work breaks down into multiple tickets, model it as one **Epic**
 Every Epic description includes, in this order:
 
 1. **One-paragraph summary** — what the initiative does, in plain language. No jargon a future reader (possibly on a different project) wouldn't recognize.
-2. **Background / motivation** — why now? What signal or incident prompted this? If a specific transcript, ticket, or PR drove the decision, name it (e.g. `CREW-24` or `KAN-37`).
+2. **Background / motivation** — why now? What signal or incident prompted this? If a specific transcript, ticket, or PR drove the decision, name it (e.g. `HAI-24` or `KAN-37`).
 3. **Inputs** — links to the spec doc, plan doc, and any branch where they live (`docs/superpowers/specs/…`, `docs/superpowers/plans/…`, branch name).
 4. **Architecture summary** — 2–4 sentences on the chosen approach. Enough that a reviewer can sanity-check whether a child ticket they're about to pick up still aligns with the design.
 5. **Child tickets** — each child listed with its key, a one-line description, and its plan-task reference. Even if you'd otherwise rely on Jira's parent/child links, restating the children inline gives the description a self-contained narrative.
@@ -111,8 +111,8 @@ The parallelism plan goes **inside the Epic description**, not just in chat. It'
 
 Required content:
 
-- **Phase table** — markdown table with columns `Phase | Tickets | Sequence`. Each row covers one parallel-eligible group, in execution order. Use the actual ticket keys (e.g. `CREW-28`), not descriptive names — the keys link automatically in most Jira renderers and are searchable.
-- **Recommended sequence** — one line stating the practical order, e.g. `crew run CREW-28 → wait for merge → crew run CREW-29 and CREW-30 in parallel worktrees`. This is the line a human copy-pastes when starting work.
+- **Phase table** — markdown table with columns `Phase | Tickets | Sequence`. Each row covers one parallel-eligible group, in execution order. Use the actual ticket keys (e.g. `HAI-28`), not descriptive names — the keys link automatically in most Jira renderers and are searchable.
+- **Recommended sequence** — one line stating the practical order, e.g. `HAI-28 → wait for merge → HAI-29 and HAI-30 in parallel threads`. This is the order I follow when I tell you which ticket to start.
 - **Tradeoffs considered** — at minimum, the bundling tradeoff: *why is this split into N tickets instead of one mega-ticket?* and, if relevant, *why not bundle two of the children?* Future-you will second-guess the split; pre-empt that.
 
 ### Dependency links
@@ -140,7 +140,7 @@ Create:
 ```
 mcp__claude_ai_Atlassian_Rovo__createJiraIssue
   cloudId: "https://safturento.atlassian.net"   # site URL works as cloudId
-  projectKey: "CREW"
+  projectKey: "HAI"
   issueTypeName: "Task"
   summary: "..."
   description: <ADF doc> | string
@@ -153,7 +153,7 @@ Edit:
 ```
 mcp__claude_ai_Atlassian_Rovo__editJiraIssue
   cloudId: "https://safturento.atlassian.net"
-  issueIdOrKey: "CREW-67"
+  issueIdOrKey: "HAI-67"
   contentFormat: "adf"
   fields: {
     description: { version: 1, type: "doc", content: [ ...adf nodes... ] }
@@ -248,7 +248,7 @@ Inline marks (`code`, `strong`, `em`, `link`) work inside cells.
 **Hyperlink** (link mark on a text node):
 
 ```json
-{ "type": "text", "text": "PR #62", "marks": [{ "type": "link", "attrs": { "href": "https://github.com/Safturento/crew/pull/62" }}] }
+{ "type": "text", "text": "PR #62", "marks": [{ "type": "link", "attrs": { "href": "https://github.com/Safturento/home-assistant/pull/62" }}] }
 ```
 
 For more node types (panels, expand, blockquote), see Atlassian's ADF spec — but the set above covers nearly every ticket.
