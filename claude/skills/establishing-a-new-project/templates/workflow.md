@@ -36,7 +36,7 @@ Repo-specific overlay on the user-level `~/.claude/CLAUDE.md` "Planning workflow
 
 ## Followups
 
-- The queue lives at `docs/followups.md`. Format (entry template, ticketing protocol, Active/Resolved/Abandoned) is defined in user-level `~/.claude/CLAUDE.md` "Followup detection" — follow it verbatim.
+- The queue lives at `docs/followups.md`. Format (entry template, ticketing protocol, Active/Resolved/Abandoned) is defined in `~/.claude/conventions/followups.md` — follow it verbatim.
 - Skim it at the start of substantial new work; move entries to Resolved in the same PR that ships the fix.
 
 <!-- IF:JIRA -->

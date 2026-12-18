@@ -57,8 +57,7 @@ than carrying its own copies:
 - **`code-quality.md`** — the universal `.gitignore` baseline + git hygiene philosophy.
 - **`line-endings.md`** — the `.gitattributes` LF template.
 - **`node.md`** — Node-specific `.gitignore` additions (Node projects only).
-- The global **`~/.claude/CLAUDE.md`** "Followup detection" section — the `docs/followups.md`
-  scaffold.
+- **`followups.md`** — the `docs/followups.md` scaffold.
 
 If one of those evolves, the next scaffold reflects it automatically. Never inline stale snapshots.
 

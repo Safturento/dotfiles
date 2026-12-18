@@ -93,7 +93,7 @@ Then **fill placeholders** using the discovery answers:
 
 ## Step 6 — docs/ tree
 
-Create `docs/followups.md` by lifting the **followups scaffold** from the "Followup detection" section of the user's global `~/.claude/CLAUDE.md` — specifically the "File scaffold" block (starts with `# Followups`, contains `## Contents`, `## Active`, `## Resolved`, `## Abandoned`).
+Create `docs/followups.md` by lifting the **followups scaffold** from `~/.claude/conventions/followups.md` — specifically the "File scaffold" block (starts with `# Followups`, contains `## Contents`, `## Active`, `## Resolved`, `## Abandoned`).
 
 Then create the placeholder dirs:
 

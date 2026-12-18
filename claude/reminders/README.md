@@ -12,6 +12,6 @@ migration. The earlier file-store design is at
 **Note:** reminders are no longer local-only — the vault is cloud-synced via Obsidian
 Sync (E2E encrypted) so they reach the Windows client and mobile. Per-machine
 filtering is handled by the optional `device:` frontmatter field (see the
-"Reminders (cross-session)" section of `~/.claude/CLAUDE.md`).
+`~/.claude/conventions/reminders.md`).
 
 This directory is retained only for git history; **do not add reminders here.**

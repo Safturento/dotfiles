@@ -1,6 +1,7 @@
 ---
 name: sync-jira-vault
 description: Use when asked to refresh the Jira mirror in the Obsidian vault — phrases like "sync jira to vault", "refresh jira notes", "update the jira mirror". Pulls open/planning-queue issues via the Atlassian MCP and writes per-project snapshot notes into ~/obsidian/AI/projects/<clean>/jira/. No Jira token ever touches the vault.
+disable-model-invocation: true
 ---
 
 # Sync Jira → Obsidian vault
