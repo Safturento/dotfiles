@@ -1,19 +1,13 @@
 ---
 name: figma-design-system-propagation
 description: >-
-  Use when a design-system component or token change in one Figma file isn't
-  visibly propagating to instances in a consumer file (screens, demo file).
-  Triggers on symptoms like "instances still render the old version after I
-  republished", "the component looks right in DS but wrong where it's used",
-  "I set explicit dark mode but the frame is still light", "the screenshot
-  shows the fix but the user says it's still broken", "I called resetOverrides
-  but the instance still has the old value", or "the binding looks right in
-  get_metadata but the screenshot is wrong". Also fires before making a DS
-  component or token change you intend to flow downstream — invoke proactively
-  to plan the publish + verify steps. Symptom keyword — "stale", "still broken
-  after fix", "republished but no change", "mode set but not rendering".
-  Sibling skill — figma-screen-migration (the bootstrap migration this skill
-  is sometimes invoked from).
+  Use when a change to a Figma design-system component or token doesn't show up
+  in the files that consume it: instances keep old values after a republish or
+  resetOverrides, a frame renders in the wrong light/dark mode, or a screenshot
+  disagrees with the bindings or with what the user sees. Also use before making
+  a component or token change that has to reach consumer files, to plan the
+  publish and verify steps. To migrate a frame of hardcoded fills onto a design
+  system for the first time, use figma-screen-migration.
 ---
 
 # Figma design system propagation
@@ -99,7 +93,7 @@ frame.setExplicitVariableModeForCollection(sourceCol, sourceDark.modeId);  // <-
 
 **Generalize:** any time you set an explicit mode, walk the alias chains of the variables you care about and set the mode on every collection you encounter.
 
-**Exception — direct alias to mode-invariant primitive.** If your override layer's variables alias directly to a mode-invariant primitive collection (like `tw/colors`, single-mode) instead of through a multi-mode source collection (like `mode`), only one mode set is needed: the override collection. Crew DS adopted this pattern on 2026-05-10 — Crew Semantic Colors aliases directly to `Core / tw/colors / slate-XXX`, so Crew consumers only need `setExplicitVariableModeForCollection(crewSemantic, modeId)`. No need to walk the alias chain to set mode on the primitive collection (it has no mode to set).
+**Exception — direct alias to mode-invariant primitive.** If your override layer's variables alias directly to a mode-invariant primitive collection (like `tw/colors`, single-mode) instead of through a multi-mode source collection (like `mode`), only one mode set is needed: the override collection. For example, Crew Semantic Colors aliases directly to `Core / tw/colors / slate-XXX`, so Crew consumers only need `setExplicitVariableModeForCollection(crewSemantic, modeId)`. No need to walk the alias chain to set mode on the primitive collection (it has no mode to set).
 
 **How to tell which pattern your project uses:** pick a known override variable (e.g. `Crew / Semantic Colors / background`), inspect its `valuesByMode[anyModeId]`. If the alias target is in a single-mode collection (`modes.length === 1`), you're in the simplified pattern. If multi-mode (`modes.length >= 2`), the chain-walking applies.
 
@@ -112,8 +106,6 @@ frame.setExplicitVariableModeForCollection(sourceCol, sourceDark.modeId);  // <-
 ### Most insidious form: inline screenshot shows applied opacity, persisted file keeps original
 
 The most damaging variant of this trap: you call `node.fills = [...{...f, opacity: 0.18}]` and then `await node.screenshot()`. The screenshot shows pills with the new tinted opacity ✓. You declare done. Hours later (or in a follow-on session), the file actually has opacity 1.0 — the inline render reflected the in-memory mutation but the actual fill property didn't persist (or the spread silently dropped opacity per Trap 1c).
-
-We hit this exact case during the StateBadge polish session: inline screenshots showed tinted pills, but the file kept opacity 1.0 throughout. Discovery came hours later when a downstream change made the regression obvious.
 
 **Fix:** always cross-check with the MCP `get_screenshot` tool (separate from the plugin) for the live API view:
 

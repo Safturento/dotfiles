@@ -202,7 +202,7 @@ If discovery surfaced a GitHub remote that doesn't exist yet, remind the user it
 │   ├── README.md           ← system self-description
 │   └── workflow.md         ← discovery-tailored planning/branching overlay
 └── docs/
-    ├── followups.md        ← scaffold from ~/.claude/CLAUDE.md
+    ├── followups.md        ← scaffold from ~/.claude/conventions/followups.md
     ├── tickets/.gitkeep    ← only if Jira
     └── superpowers/
         ├── specs/.gitkeep

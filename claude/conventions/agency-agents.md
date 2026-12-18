@@ -1,7 +1,7 @@
 # Agency Agents — index & suggestion convention
 
-**Read when:** starting any non-trivial task, and when planning tickets — to decide whether a
-domain persona would strengthen the work and, if so, *suggest* it. Also the lookup table when
+**Read when:** planning tickets, or when a task clearly calls for a domain specialist — to decide
+whether a persona would strengthen the work and, if so, *suggest* it. Also the lookup table when
 the user asks "which agent for X?".
 
 Source: [agency-agents](https://github.com/msitarzewski/agency-agents), cloned to
