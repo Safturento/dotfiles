@@ -71,7 +71,7 @@ My main machine is **Safturento-Desktop**: Windows 11 running **WSL2 Ubuntu 24.0
 
 **Gemini (second opinions).** Use the user-level **`ask-gemini` skill** (source `~/dotfiles/claude/skills/ask-gemini/`). It calls the Antigravity CLI (`agy -p … --mode plan`, read-only) on my **Google AI Pro** sign-in; default model `gemini-4-neon-high`, and Neon / Carbon / Hydrogen are available.
 
-- The skill is mandatory before calling a UI change done (Gemini 4 Neon critique of the diff + screenshot). Also use it for second opinions, design/diff reviews, root-cause cross-checks and large read-only exploration.
+- Use the skill before calling a non-trivial UI change done (the skill lists the trivial exceptions) (Gemini 4 Neon critique of the diff + screenshot). Also use it for second opinions, design/diff reviews, root-cause cross-checks and large read-only exploration.
 - Don't use Gemini CLI, gemini-mcp-tool or a paid API key. Gemini CLI dropped personal/AI Pro accounts on 2026-06-18 and I don't want a paid key.
 - Antigravity ToS §6 allows calling unmodified `agy` as a tool from another harness. Never extract its OAuth token or use it as a raw model proxy.
 - If agy says "Please sign in", I have to run `agy` interactively in a WSL terminal; tell me.
@@ -92,6 +92,6 @@ Topic-scoped guidance lives in `~/.claude/conventions/`. Each file declares when
 - **`conventions/self-improvement.md`** — read at the start of any non-trivial work, and revisit when wrapping up. The meta-convention: when you encounter a non-obvious behavior or workaround, capture it somewhere durable (usually another file in this directory). Future-you will hit the same thing again unless it's written down.
 - **`conventions/followups.md`** — read before writing, ticketing, resolving or splitting a `docs/followups.md` entry. Entry template, file scaffold, ToC rules, Epic resolution.
 - **`conventions/reminders.md`** — read when creating, resolving or reviewing a reminder. File format and the queue's rules.
-- **`conventions/agency-agents.md`** — read at the start of non-trivial work and when planning tickets. The agency-agents personas (13 linked as subagents in `~/.claude/agents/`, ~230 adoptable from `~/Repos/agency-agents`): how to use them (subagent dispatch vs in-session adoption vs naming one in a ticket or thread brief), the rule to *suggest* a fitting persona rather than auto-dispatch (respects the planning gate), how they interact with Superpowers, and a full task→persona index. Refresh the index after the user prunes divisions.
+- **`conventions/agency-agents.md`** — read when planning tickets or when choosing a persona for a task. The agency-agents personas (13 linked as subagents in `~/.claude/agents/`, ~230 adoptable from `~/Repos/agency-agents`): how to use them (subagent dispatch vs in-session adoption vs naming one in a ticket or thread brief), the rule to *suggest* a fitting persona rather than auto-dispatch (respects the planning gate), how they interact with Superpowers, and a full task→persona index. Refresh the index after the user prunes divisions.
 
 Each convention file is generic and reusable; project-specific overrides go in that project's own `CLAUDE.md`.

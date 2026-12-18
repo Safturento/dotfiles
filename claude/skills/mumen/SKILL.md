@@ -13,7 +13,7 @@ Mumen is the **middle tier** of a three-tier workflow. One design discussion (wi
 |---|---|---|
 | Trivial | "just do it" / one-line fix | Direct edit |
 | **Mumen** | **explicit invocation only** — `/mumen`, "use mumen", "mumen it" | Discussion → ticket OR implement → PR |
-| Superpowers | `/brainstorm` / "use superpowers" | Spec → plan → epic + tickets → STOP |
+| Superpowers | `/brainstorming` / "use superpowers" | Spec → plan → epic + tickets → STOP |
 
 ## When NOT to use
 
@@ -125,7 +125,7 @@ After the artifact is committed:
    - Head SHA: `HEAD`.
 
    Act on Critical and Important issues before the ship menu. Push back with reasoning if the reviewer is wrong. Note Minor issues for later. Re-run the review after non-trivial fixes.
-7. **Ship menu.** Present exactly these 4 options (mirrors `superpowers:finishing-a-development-branch` Step 4):
+7. **Ship menu.** Present exactly these 3 options (mirrors `superpowers:finishing-a-development-branch` Step 4):
 
    ```
    Implementation complete and reviewed. What would you like to do?
@@ -133,10 +133,9 @@ After the artifact is committed:
    1. Merge back to <base-branch> locally
    2. Push and create a Pull Request
    3. Keep the branch as-is (I'll handle it later)
-   4. Discard this work
    ```
 
-   No extra commentary; the user picks. Discard requires a typed `discard` confirmation. Worktree + branch cleanup follows `superpowers:finishing-a-development-branch` Step 6.
+   No extra commentary; the user picks. Don't offer to discard the work; if the user asks for that, require a typed `discard` confirmation first. Worktree + branch cleanup follows `superpowers:finishing-a-development-branch` Step 6.
 8. **PR body shape** (option 2 only). The body MUST follow this template:
 
    ```markdown

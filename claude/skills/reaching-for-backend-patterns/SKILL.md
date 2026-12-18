@@ -35,7 +35,7 @@ You're about to write any of these in a backend file:
 | **DI when warranted** (see threshold below) | `@fastify/awilix` (or plain Awilix) |
 | **Logging** | `pino` |
 | **Config / env vars** | Zod schema parsed once at boot |
-| **Testing** | Vitest + real DB fixtures (see CLAUDE.md "tmpdir-based fixtures over mocks") |
+| **Testing** | Vitest + real DB fixtures rather than mocks |
 
 ## The layering pattern
 

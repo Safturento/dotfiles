@@ -34,7 +34,7 @@ Gemini starts with no context, so brief it like a peer:
 
 ## UI changes: always get a Gemini review
 
-When you change UI, ask Gemini 4 Neon for a review before you report the work as done. Do this after your change renders and before any visual or completion checks such as `visual-fidelity-check` or `verification-before-completion`. Those checks still run as usual.
+When you change UI, ask Gemini 4 Neon for a review before you report the work as done. Do this after your change renders and before completion checks such as `verification-before-completion`. Those checks still run as usual.
 
 1. **Gather context.** Collect the diff of the UI files, the paths of the touched components or styles, and a screenshot if you have one or can take one (save it inside the `-C` workspace, such as a scratch folder in the repo, so Gemini can open it). Also note the design source of truth if there is one, such as a Figma frame, a design-system tokens file, or the project's own UI conventions.
 2. **Ask Neon:**

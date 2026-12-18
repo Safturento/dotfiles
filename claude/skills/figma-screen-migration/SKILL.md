@@ -97,7 +97,7 @@ This is Trap 2 in figma-design-system-propagation. The default rule: do not skip
 
 See figma-design-system-propagation Trap 2 for the alias-chain walking snippet.
 
-**Exception — single-collection mode chain.** If the project's design system aliases its override layer **directly** to mode-invariant primitives (single-mode collections like `tw/colors`), Phase 2 only needs to set mode on the override collection — no chain-walking needed. Check the project's `docs/plans/design-system.md` for the Mode resolution subsection. Crew DS uses this simplified pattern as of 2026-05-10 (CREW-127 palette correction).
+**Exception — single-collection mode chain.** If the project's design system aliases its override layer **directly** to mode-invariant primitives (single-mode collections like `tw/colors`), Phase 2 only needs to set mode on the override collection — no chain-walking needed. Check the project's `docs/plans/design-system.md` for the Mode resolution subsection. Crew DS uses this simplified pattern.
 
 **How to tell which pattern applies:** import any override variable, inspect its `valuesByMode[anyModeId].id`, fetch that variable, look at its collection's `modes.length`. `1` → single-collection chain (just set the override collection's mode). `>= 2` → multi-collection chain (walk per Trap 2).
 
@@ -158,7 +158,7 @@ for (const node of frame.findAll(n => "fills" in n && Array.isArray(n.fills))) {
 }
 ```
 
-Pre-import every needed token via `importVariableByKeyAsync` before this loop. `setBoundVariableForPaint` **preserves the source paint's opacity** — a fill at opacity 0.18 stays at 0.18 after binding. That's correct behavior.
+Pre-import every needed token via `importVariableByKeyAsync` before this loop. `setBoundVariableForPaint` **can drop the source paint's opacity** (see figma-design-system-propagation, "Reliable fix"). After binding, run a separate pass that re-applies each fill's original opacity.
 
 **Acceptance:** ~95%+ bound is realistic in one pass. Don't chase 100% — long-tail unmatched is one-off opacity variants and accents. Reuse the same ruleset across sibling frames in the same screens file (~90% overlap).
 

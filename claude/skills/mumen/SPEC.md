@@ -21,7 +21,7 @@ The user has the superpowers workflow for epic-sized work and "just do it" for t
 |---|---|---|
 | Trivial | "just do it" / one-line fix | Direct edit |
 | **Mumen** | `/mumen` or "use mumen" — explicit only | One discussion → ticket OR implement → PR |
-| Superpowers | `/brainstorm` / "use superpowers" | Spec → plan → epic + tickets → STOP |
+| Superpowers | `/brainstorming` / "use superpowers" | Spec → plan → epic + tickets → STOP |
 
 Mumen is **explicit-invocation only**. No auto-trigger. This avoids Mumen and superpowers clashing on ambiguous-scope work.
 

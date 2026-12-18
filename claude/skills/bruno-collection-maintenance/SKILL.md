@@ -21,8 +21,7 @@ bruno/
 │       ├── get-list.bru
 │       └── delete-destroy.bru
 └── flows/
-    ├── login.bru                           # the auth flow other flows depend on
-    └── main-smoke.bru                      # the canonical end-to-end smoke
+    └── <name>/ or <name>.bru               # multi-step scenarios; some projects use folders of numbered requests
 ```
 
 - **`endpoints/`** — one `.bru` per (route, verb) pair. Filename `<verb>-<name>[-<case>].bru` (e.g. `post-create-with-tags.bru` for a variant). Mirror the project's route grouping (`endpoints/recipes/`, `endpoints/auth/`).
@@ -40,7 +39,7 @@ bruno/
 
 ## Auth chaining pattern
 
-The project's `flows/login.bru` runs first and saves a token via `vars:post-response`:
+Check how the project signs in before adding an authenticated request. Some collections run a login request first and the rest of the run rides its **session cookie** (e.g. Recipes' `bruno/00-auth/login.bru`), so requests carry no auth block. Others save a **bearer token**. In the token style, the login flow saves it via `vars:post-response`:
 
 ```
 vars:post-response {
@@ -58,7 +57,7 @@ auth {
 }
 ```
 
-When you add an authenticated endpoint, copy this shape — do not hand-roll a token by pasting one in.
+When you add an authenticated endpoint, copy whichever style the project already uses. Never paste a literal token or password in.
 
 ## What does NOT trigger this skill
 
