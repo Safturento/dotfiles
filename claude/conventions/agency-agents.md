@@ -5,12 +5,12 @@ whether a persona would strengthen the work and, if so, *suggest* it. Also the l
 the user asks "which agent for X?".
 
 Source: [agency-agents](https://github.com/msitarzewski/agency-agents), cloned to
-`~/Repos/agency-agents` (~230 personas across 16 divisions). **Only 13 are linked into
+`~/Repos/agency-agents` (~230 personas across 16 divisions). **Only 14 are linked into
 `~/.claude/agents/` as subagents** (pruned 2026-12-17, because a large roster makes automatic
 delegation less reliable and costs context every turn): Backend Architect, Frontend Developer,
 Code Reviewer, Software Architect, DevOps Automator, Database Optimizer, Technical Writer,
 Minimal Change Engineer, Codebase Onboarding Engineer, Security Architect, Network Engineer,
-Embedded Firmware Engineer, Accessibility Auditor. Every other persona below is still usable by
+Embedded Firmware Engineer, Accessibility Auditor, AppSec Engineer (Security Architect hands code-level work to it). Every other persona below is still usable by
 **in-session adoption** (Read its file from `~/Repos/agency-agents/<division>/`) or **brief
 injection**; link one with `ln -s ~/Repos/agency-agents/<division>/<file>.md ~/.claude/agents/`
 only if it earns a permanent slot.
