@@ -20,6 +20,8 @@ You're about to write any of these in a backend file:
 - A `try/catch` in a route handler to convert errors to `reply.code(404).send(...)`.
 - A `process.env.PORT ?? 3000` read scattered across the codebase.
 - A `new ServiceX(...)` instantiated inside a route or another service.
+- A Fastify route file past ~30 lines with business logic in it.
+- `app.decorate(...)` for a service when the project already has 2+ services.
 
 **Don't use** for: throwaway scripts, one-off CLIs, or migration scripts that don't need long-term structure.
 
@@ -133,8 +135,8 @@ Stop and reconsider when you hear yourself thinking any of these:
 | Rationalization | Reality |
 |---|---|
 | "Fastify ships with TypeBox/Ajv, why bring in Zod?" | Zod is the team's cross-stack default — same schema lib your frontend forms use. Pair Fastify with `fastify-type-provider-zod` for the same end-to-end inference TypeBox gives, with zero ecosystem split. |
-| "Lead said quick-and-dirty, no service needed" | A service is *not* ceremony for one query — it's the same code in a different file. Layering doesn't cost anything; it pays when a second consumer appears (or when you need to test the logic without spinning up a route). Extract now. |
-| "It's only one query, a service file is overkill" | Same as above. Service file = same code, different home. The "overkill" framing assumes service = ceremony, which isn't true for a typed query builder method. |
+| "Lead said quick-and-dirty, no service needed" | Follow it. If extracting a service would cost nothing extra, say so in one line and let them choose. |
+| "It's only one query, a service file is overkill" | A service file is the same code in a different home. It pays off when a second consumer appears, or when you want to test the logic without spinning up a route. |
 | "Fastify's `decorate` IS the DI pattern" | True for tiny apps. But `decorate` doesn't give you request scope, lifetimes, or trivially swappable mocks across a graph of services. Awilix does. The threshold for moving to Awilix is the second service. |
 | "I'll inline-map errors in the route, it's clearer" | Until the third route does the same thing and you're updating the mapping in 12 places. `setErrorHandler` registered once is the cheaper write. |
 | "I'll extract the service when a second caller appears" | The second caller often appears as a bug report — "we forgot to apply the same auth check." Extracting on day one prevents the divergence. |
@@ -142,21 +144,9 @@ Stop and reconsider when you hear yourself thinking any of these:
 | "Try/catch in the route is more explicit" | Explicit *and copy-pasted*. The central handler is the same explicitness, written once. |
 | "I'll just inject via app.decorate, it's framework-native" | Framework-native ≠ better. Awilix is the team default because it scales: container resolution + scoped lifetimes + clean test substitution. Reaching for `decorate` because it's already in Fastify is the same instinct as TypeBox-instead-of-Zod — short-term local win, long-term inconsistency cost. |
 
-## Red flags — pause and reconsult
-
-- Manual `if/typeof` validation in a route handler.
-- A `db.selectFrom(...)` (or any DB query) inside a route handler.
-- `try/catch` in a route handler that calls `reply.code(...).send(...)`.
-- `process.env.X` read anywhere outside a config schema parse.
-- `new ServiceX(...)` instantiated inside a route or another service.
-- A Fastify route file longer than ~30 lines that has business logic in it.
-- Reaching for `app.decorate(...)` for a service when there are already 2+ services in the project.
-
-Each signals there's a canonical pattern you should be reaching for instead.
-
 ## Spirit vs letter
 
-This skill is about *defaulting to the canonical layering*. Violating that default by saying "this case is special" or "the lead said it doesn't matter" is violating the skill — even if the inline code happens to work. The point is consistency: future-you (or future-Claude) opening any file in this codebase finds the same layering, the same validation library, the same error pattern, the same DI surface.
+This skill is about *defaulting to the canonical layering*, so that future-you (or future-Claude) opening any file in this codebase finds the same layering, the same validation library, the same error pattern, the same DI surface. A direct instruction from the user outranks the default: follow it, and mention the trade-off in one line.
 
 ## Don't use as a hammer
 

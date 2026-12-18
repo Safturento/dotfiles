@@ -67,7 +67,7 @@ If you edit code matching a `.agents/<topic>.md`'s `covers:` glob, audit that do
 - **Self-audit at completion.** The `agents-doc-parity-check` skill scans `.agents/` for `covers:` overlap before any "I'm done" claim.
 - **Soft hook on commit/PR.** The global doc-parity-gate hook walks the diff and warns if a `.agents/<topic>.md`'s `covers:` overlaps a changed path without the doc being touched in the same commit.
 
-If the doc is still correct after your code change, just bump `last_updated`. No body edit needed.
+If the doc is still correct after your code change, leave it untouched, including `last_updated`. Bump the date only when you edit the content.
 
 ## 7. Staleness signals
 

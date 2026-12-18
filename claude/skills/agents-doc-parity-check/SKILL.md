@@ -28,7 +28,7 @@ When a repo carries `.agents/<topic>.md` topic docs, each doc's `covers` frontma
 
 1. **Confirm applicability.** `ls .agents/*.md`. None → skill inert; note it and stop.
 
-2. **Determine the diff base.** Capture all three change states — committed, staged, unstaged. For committed work the base is the branch you'll merge into (usually `main`/`master`; `git remote show origin` shows the default). If your work isn't on a feature branch yet — still uncommitted on the base branch itself — the `<base>...HEAD` diff is simply empty and the staged/unstaged diffs carry everything. That's expected; run all three regardless.
+2. **Determine the diff base.** Capture all three change states — committed, staged, unstaged. For committed work the base is the branch you'll merge into (usually `main`/`master`; `git remote show origin` shows the default). If your work isn't on a feature branch yet — still uncommitted on the base branch itself — the `<base>...HEAD` diff is simply empty and the staged/unstaged diffs carry everything. That's expected; run all three regardless. If you can't resolve the base, report that instead of skipping the audit.
 
 3. **Match changed files to docs.** For each `.agents/<topic>.md`, read its `covers` list. For each glob, ask git directly — git's `:(glob)` pathspec magic handles `**` and `*` correctly, so you don't hand-roll glob matching. Run all three; an empty result from any one is fine:
 
@@ -41,20 +41,10 @@ When a repo carries `.agents/<topic>.md` topic docs, each doc's `covers` frontma
    Any non-empty result → that doc is **in scope**. One changed file can match several docs — that is the overlap case; record *every* match, not just the closest fit.
 
 4. **Review each in-scope doc.** Read it. Decide per doc: does my change make any statement in it wrong, incomplete, or newly missing?
-   - **Yes** → update the doc, and bump `last_updated` to today's ISO date in the same change.
+   - **Yes** → update the doc, and bump `last_updated` to today's ISO date in the same change. The date alone is not the review; the content has to be right.
    - **No** → leave it untouched (including `last_updated`).
 
 5. **Gate the completion claim.** Any in-scope doc that needs an edit you have not made = not done. Either make the edit, or state explicitly which doc you are deferring and why.
-
-## Rationalizations to counter
-
-| Rationalization | Reality |
-|---|---|
-| "No `.agents/` doc is *about* my feature" | `covers` is a path glob, not a topic vibe. A match is a match. |
-| "I bumped `last_updated`, so I'm covered" | The date is a freshness signal, not the work. Update the *content*. |
-| "The hook didn't complain" | The hook runs later, only on commit/PR, and only warns. This audit runs now. |
-| "Overlap means I pick the best-fit doc" | No — update every doc whose `covers` glob matches. |
-| "Couldn't resolve the diff base" | Fail closed: surface the blocker, don't skip the audit. |
 
 ## Related skills
 
